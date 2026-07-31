@@ -1,0 +1,197 @@
+{
+  "project": "Heart Disease Prediction",
+  "task": "Binary classification \u2014 presence of heart disease",
+  "dataset": {
+    "source": "Kaggle fedesoriano/heart-failure-prediction",
+    "description": "Five classic cardiology cohorts (Cleveland, Hungarian, Switzerland, Long Beach VA, Statlog) merged and deduplicated",
+    "rows": 918,
+    "features": 11,
+    "positive_rate": 0.5534,
+    "data_quality": [
+      "172 patients (18.7%) had Cholesterol == 0 and 1 had RestingBP == 0; these encode 'not recorded' rather than a real measurement",
+      "Recoded to NaN and imputed inside the pipeline so fold statistics never leak"
+    ]
+  },
+  "split": {
+    "train": 734,
+    "test": 184,
+    "strategy": "Stratified hold-out (20% test), selection via RepeatedStratifiedKFold 5x3 on train"
+  },
+  "best_model": "Random Forest",
+  "cross_validation": {
+    "Logistic Regression": {
+      "cv_roc_auc_mean": 0.9198868166528509,
+      "cv_roc_auc_std": 0.026304460564662884,
+      "cv_accuracy_mean": 0.8483241698505887
+    },
+    "K-Nearest Neighbours": {
+      "cv_roc_auc_mean": 0.9084315416926076,
+      "cv_roc_auc_std": 0.021682050186210326,
+      "cv_accuracy_mean": 0.8424253719752741
+    },
+    "Support Vector Machine": {
+      "cv_roc_auc_mean": 0.9143187556195684,
+      "cv_roc_auc_std": 0.025060415796610266,
+      "cv_accuracy_mean": 0.8487776845898177
+    },
+    "Random Forest": {
+      "cv_roc_auc_mean": 0.9290559920189552,
+      "cv_roc_auc_std": 0.024501130193726683,
+      "cv_accuracy_mean": 0.8592147361227597
+    },
+    "XGBoost": {
+      "cv_roc_auc_mean": 0.9261138005492116,
+      "cv_roc_auc_std": 0.02429357111028911,
+      "cv_accuracy_mean": 0.8632901562451463
+    },
+    "LightGBM": {
+      "cv_roc_auc_mean": 0.9202720134427452,
+      "cv_roc_auc_std": 0.02332547783850931,
+      "cv_accuracy_mean": 0.8610319013450128
+    },
+    "Soft-Voting Ensemble": {
+      "cv_roc_auc_mean": 0.9268237279800062,
+      "cv_roc_auc_std": 0.024432107480151004,
+      "cv_accuracy_mean": 0.861938930823471
+    }
+  },
+  "test": {
+    "roc_auc": 0.9243185078909613,
+    "accuracy": 0.8641304347826086,
+    "precision": 0.8666666666666667,
+    "recall": 0.8921568627450981,
+    "f1": 0.8792270531400966,
+    "brier": 0.10709721765931754,
+    "threshold": 0.5
+  },
+  "confusion_matrix": [
+    [
+      68,
+      14
+    ],
+    [
+      11,
+      91
+    ]
+  ],
+  "permutation_importance": [
+    {
+      "feature": "ST_Slope",
+      "importance": 0.12522,
+      "std": 0.02243
+    },
+    {
+      "feature": "ChestPainType",
+      "importance": 0.03585,
+      "std": 0.01044
+    },
+    {
+      "feature": "Sex",
+      "importance": 0.01595,
+      "std": 0.00508
+    },
+    {
+      "feature": "Oldpeak",
+      "importance": 0.00971,
+      "std": 0.00676
+    },
+    {
+      "feature": "ExerciseAngina",
+      "importance": 0.00863,
+      "std": 0.00379
+    },
+    {
+      "feature": "RestingBP",
+      "importance": 0.00664,
+      "std": 0.00247
+    },
+    {
+      "feature": "FastingBS",
+      "importance": 0.00594,
+      "std": 0.00278
+    },
+    {
+      "feature": "Cholesterol",
+      "importance": 0.00495,
+      "std": 0.00203
+    },
+    {
+      "feature": "MaxHR",
+      "importance": 0.004,
+      "std": 0.00526
+    },
+    {
+      "feature": "RestingECG",
+      "importance": 0.00292,
+      "std": 0.00167
+    },
+    {
+      "feature": "Age",
+      "importance": 0.00079,
+      "std": 0.0021
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "ST_Slope_Up",
+      "mean_abs_shap": 0.13124692290521556
+    },
+    {
+      "feature": "ChestPainType_ASY",
+      "mean_abs_shap": 0.08980641671481107
+    },
+    {
+      "feature": "ST_Slope_Flat",
+      "mean_abs_shap": 0.08037331691662634
+    },
+    {
+      "feature": "ExerciseAngina_Y",
+      "mean_abs_shap": 0.05182511318588514
+    },
+    {
+      "feature": "Oldpeak",
+      "mean_abs_shap": 0.043141599880542225
+    },
+    {
+      "feature": "MaxHR",
+      "mean_abs_shap": 0.038115578057070755
+    },
+    {
+      "feature": "Sex_M",
+      "mean_abs_shap": 0.03036678106448984
+    },
+    {
+      "feature": "FastingBS",
+      "mean_abs_shap": 0.01974876572703953
+    },
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.017837177564279817
+    },
+    {
+      "feature": "Cholesterol",
+      "mean_abs_shap": 0.016445469213015797
+    },
+    {
+      "feature": "ChestPainType_ATA",
+      "mean_abs_shap": 0.015780881167571044
+    },
+    {
+      "feature": "ChestPainType_NAP",
+      "mean_abs_shap": 0.014924005142219506
+    },
+    {
+      "feature": "RestingBP",
+      "mean_abs_shap": 0.011601944488274181
+    },
+    {
+      "feature": "RestingECG_Normal",
+      "mean_abs_shap": 0.00402639279906531
+    },
+    {
+      "feature": "RestingECG_LVH",
+      "mean_abs_shap": 0.0037786373438876376
+    }
+  ],
+  "runtime_seconds": 38.6
+}

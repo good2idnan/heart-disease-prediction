@@ -1,0 +1,70 @@
+{
+  "categorical": {
+    "Sex": [
+      "F",
+      "M"
+    ],
+    "ChestPainType": [
+      "ASY",
+      "ATA",
+      "NAP",
+      "TA"
+    ],
+    "RestingECG": [
+      "LVH",
+      "Normal",
+      "ST"
+    ],
+    "ExerciseAngina": [
+      "N",
+      "Y"
+    ],
+    "ST_Slope": [
+      "Down",
+      "Flat",
+      "Up"
+    ]
+  },
+  "numeric": {
+    "Age": {
+      "min": 28.0,
+      "max": 77.0,
+      "median": 54.0,
+      "mean": 53.51
+    },
+    "RestingBP": {
+      "min": 80.0,
+      "max": 200.0,
+      "median": 130.0,
+      "mean": 132.54
+    },
+    "Cholesterol": {
+      "min": 85.0,
+      "max": 603.0,
+      "median": 237.0,
+      "mean": 244.64
+    },
+    "MaxHR": {
+      "min": 60.0,
+      "max": 202.0,
+      "median": 138.0,
+      "mean": 136.81
+    },
+    "Oldpeak": {
+      "min": -2.6,
+      "max": 6.2,
+      "median": 0.6,
+      "mean": 0.89
+    },
+    "FastingBS": {
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0,
+      "mean": 0.23
+    }
+  },
+  "missing_encoded_as_zero": {
+    "Cholesterol": 172,
+    "RestingBP": 1
+  }
+}
